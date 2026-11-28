@@ -53,11 +53,10 @@ To stop automerging, remove the preset from `extends`.
 
 ## Update schedule
 
-Renovate updates `renovatebot/pre-commit-hooks` only between midnight
-and 06:00 Europe/London. It releases several times a day, so an update
-outside that window would replace the branch before its checks finish.
-Renovate merges the update on any later run that finds the checks
-green.
+Renovate updates `renovatebot/pre-commit-hooks` pull requests only
+between midnight and 06:00 Europe/London. The hooks release several
+times a day, and updating on every Renovate run would keep the pull
+request's checks from finishing.
 
 ## Override the preset
 
