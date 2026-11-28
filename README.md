@@ -51,6 +51,13 @@ These updates still wait for review:
 
 To stop automerging, remove the preset from `extends`.
 
+## Update schedule
+
+Renovate updates `renovatebot/pre-commit-hooks` pull requests only
+between midnight and 06:00 Europe/London. The hooks release several
+times a day, and updating on every Renovate run would keep the pull
+request's checks from finishing.
+
 ## Override the preset
 
 A repository's `renovate.json` wins over the preset. Most fields replace the
