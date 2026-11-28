@@ -51,6 +51,12 @@ These updates still wait for review:
 
 To stop automerging, remove the preset from `extends`.
 
+Renovate updates `renovatebot/pre-commit-hooks` only between midnight
+and 06:00 Europe/London. It releases several times a day, so an update
+outside that window would replace the branch before its checks finish.
+Renovate merges the update on any later run that finds the checks
+green.
+
 ## Override the preset
 
 A repository's `renovate.json` wins over the preset. Most fields replace the

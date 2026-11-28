@@ -51,6 +51,12 @@
       "matchFileNames": [".github/workflows/release.yml", ".github/actions/**"],
       "matchDatasources": ["!github-runners"],
       "automerge": false
+    },
+    {
+      "description": "These release more often than Renovate runs, so every run pushes a newer version and leaves required checks pending when Renovate tries to merge. Pushing only in a daily window gives later runs a green branch to merge.",
+      "matchPackageNames": ["renovatebot/pre-commit-hooks"],
+      "schedule": ["* 0-5 * * *"],
+      "updateNotScheduled": false
     }
   ]
 }
