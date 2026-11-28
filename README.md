@@ -51,6 +51,8 @@ These updates still wait for review:
 
 To stop automerging, remove the preset from `extends`.
 
+## Update schedule
+
 Renovate updates `renovatebot/pre-commit-hooks` only between midnight
 and 06:00 Europe/London. It releases several times a day, so an update
 outside that window would replace the branch before its checks finish.
