@@ -57,13 +57,13 @@ To stop automerging, remove the preset from `extends`.
 
 ## Release-age wait
 
-Renovate opens an update only once its release is 3 days old, which
+Renovate opens an update only once its release is 3 days old. The wait
 gives upstream time to pull a hijacked or broken release. A digest
 update ages from its tag's push date on Docker Hub, or from its commit
 or release date on GitHub.
 
-These digest updates have no release date, so they open without
-waiting:
+Renovate finds no release date for these digest updates, so they open
+without waiting:
 
 - Images from registries other than Docker Hub, such as GHCR and MCR.
 - Docker Hub images with about 1000 or more tags, such as `node` and
@@ -71,8 +71,8 @@ waiting:
 - Tags that aren't versions, such as `latest` or `edge`.
 
 Digest updates to `dungeon-studio/**` packages skip the wait too. A
-branch pin ages from the branch's newest commit, so every merge would
-restart it.
+branch pin ages from the branch's newest commit, so every merge to the
+branch would restart the wait.
 
 ## Update schedule
 

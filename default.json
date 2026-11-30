@@ -34,7 +34,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "A branch-pinned digest ages from the branch's newest commit, so every merge to an active branch would restart the wait",
+      "description": "First-party actions pin a branch, which ages from its newest commit, so every merge would restart the wait",
       "matchUpdateTypes": ["digest"],
       "matchPackageNames": ["dungeon-studio/**"],
       "minimumReleaseAge": null
