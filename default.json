@@ -4,7 +4,8 @@
   "extends": [
     "config:best-practices",
     "security:openssf-scorecard",
-    "customManagers:githubActionsVersions"
+    "customManagers:githubActionsVersions",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "timezone": "Europe/London",
   "reviewers": ["alunduil"],
@@ -38,6 +39,13 @@
       "matchUpdateTypes": ["digest"],
       "matchPackageNames": ["dungeon-studio/**"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "A full version tag such as v4.2.1 shouldn't move, so a new digest under it means the tag was re-pointed. New releases still arrive as version updates",
+      "matchDepTypes": ["action", "workflow"],
+      "matchUpdateTypes": ["digest"],
+      "matchCurrentValue": "/^v?\\d+\\.\\d+\\.\\d+$/",
+      "enabled": false
     },
     {
       "description": "docker:pinDigests leaves dev container images unpinned because the dev container CLI rejects tag@digest on features",
