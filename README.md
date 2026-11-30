@@ -21,9 +21,10 @@ Add only repository-specific settings beside `extends`.
 
 ## Automerge updates
 
-The `automerge-minor` preset merges minor, patch, pin, and digest
-updates, and lock file maintenance, once required checks pass. Extend
-it beside the default preset:
+The `automerge-minor` preset merges minor, patch, and pin updates,
+digest updates to `dungeon-studio/**` packages, and lock file
+maintenance, once required checks pass. Extend it beside the default
+preset:
 
 ```json
 {
@@ -45,6 +46,10 @@ These updates still wait for review:
 - Majors.
 - Updates from a 0.x version.
 - Other updates the versioning scheme marks as breaking.
+- Digest updates to third-party packages, such as a re-pointed action
+  tag or a rebuilt image. A digest carries no release timestamp, so it
+  skips the 3-day release-age wait, and a hijacked upstream tag would
+  otherwise merge the day it appears.
 - Updates in `.github/workflows/release.yml` and `.github/actions/**`,
   other than runner images, because a release job runs them beside its
   publishing credential.
