@@ -58,6 +58,11 @@ between midnight and 06:00 Europe/London. The hooks release several
 times a day, and updating on every Renovate run would keep the pull
 request's checks from finishing.
 
+## Pull request titles
+
+A pre-commit update's pull request title names only the hook
+repository, such as `Update renovatebot/pre-commit-hooks to v45`.
+
 ## Override the preset
 
 A repository's `renovate.json` wins over the preset. Most fields replace the
