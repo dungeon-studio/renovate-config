@@ -21,13 +21,9 @@ Add only repository-specific settings beside `extends`.
 
 ## Automerge updates
 
-The `automerge-minor` preset merges these updates once required checks
-pass:
-
-- Minor, patch, pin, and digest updates.
-- Lock file maintenance.
-
-Extend it beside the default preset:
+The `automerge-minor` preset merges minor, patch, pin, and digest
+updates, and lock file maintenance, once required checks pass. Extend
+it beside the default preset:
 
 ```json
 {
