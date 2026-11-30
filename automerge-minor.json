@@ -4,6 +4,7 @@
   "minor": { "automerge": true },
   "patch": { "automerge": true },
   "pin": { "automerge": true },
+  "pinDigest": { "automerge": true },
   "digest": { "automerge": true },
   "lockFileMaintenance": { "automerge": true },
   "packageRules": [
