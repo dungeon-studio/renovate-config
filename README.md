@@ -74,9 +74,11 @@ branch would restart the wait.
 
 Action and reusable workflow pins carry a full version, such as
 `# v4.2.1`. Renovate opens a PR to move a `# v4` pin to its latest
-release. A full version tag shouldn't move, so Renovate opens no PR
-when it does. New releases still arrive as version updates. Branch pins
-such as `# develop` and Docker images still get digest updates.
+release. A full version tag shouldn't move, so Renovate ignores a new
+digest under one. New releases still arrive as version updates.
+
+Docker images and branch pins, such as `# develop`, still get digest
+updates.
 
 ## Update schedule
 
