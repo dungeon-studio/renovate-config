@@ -60,9 +60,8 @@ request's checks from finishing.
 
 ## Pull request titles
 
-Pre-commit update pull requests name the hook repository alone, as in
-`Update renovatebot/pre-commit-hooks to v45`. Renovate's default puts
-`pre-commit hook` before the name.
+A pre-commit update's pull request title names only the hook
+repository, such as `Update renovatebot/pre-commit-hooks to v45`.
 
 ## Override the preset
 
