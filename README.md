@@ -70,13 +70,6 @@ Digest updates to `dungeon-studio/**` packages skip the wait too. A
 branch pin ages from the branch's newest commit, so every merge to the
 branch would restart the wait.
 
-## Update schedule
-
-Renovate updates `renovatebot/pre-commit-hooks` pull requests only
-between midnight and 06:00 Europe/London. The hooks release several
-times a day, and updating on every Renovate run would keep the pull
-request's checks from finishing.
-
 ## Pull request titles
 
 A pre-commit update's pull request title names only the hook
