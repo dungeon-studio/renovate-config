@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, lock file, and first-party digest updates.",
+  "description": "Opt-in automerge for non-breaking minor, patch, pin, digest, and lock file updates.",
   "minor": { "automerge": true },
   "patch": { "automerge": true },
   "pin": { "automerge": true },
@@ -16,12 +16,6 @@
       "description": "A 0.x minor or patch can break, but schemes such as loose or regex mark only majors as breaking",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "/^v?0\\./",
-      "automerge": false
-    },
-    {
-      "description": "A re-pointed upstream tag arrives as a digest, which has no release timestamp to wait on, so only review can catch a hijacked one",
-      "matchUpdateTypes": ["digest"],
-      "matchPackageNames": ["!dungeon-studio/**"],
       "automerge": false
     }
   ]

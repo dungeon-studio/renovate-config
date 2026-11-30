@@ -24,9 +24,8 @@ Add only repository-specific settings beside `extends`.
 The `automerge-minor` preset merges these updates once required checks
 pass:
 
-- Minor, patch, and pin updates.
+- Minor, patch, pin, and digest updates.
 - Lock file maintenance.
-- Digest updates to `dungeon-studio/**` packages.
 
 Extend it beside the default preset:
 
@@ -50,14 +49,30 @@ These updates still wait for review:
 - Majors.
 - Updates from a 0.x version.
 - Other updates the versioning scheme marks as breaking.
-- Digest updates to third-party packages, such as a re-pointed action
-  tag or a rebuilt image. A digest has no release date to wait on, so
-  without review a hijacked upstream tag would merge the day it appears.
 - Updates in `.github/workflows/release.yml` and `.github/actions/**`,
   other than runner images, because a release job runs them beside its
   publishing credential.
 
 To stop automerging, remove the preset from `extends`.
+
+## Release-age wait
+
+Renovate opens an update only once its release is 3 days old, which
+gives upstream time to pull a hijacked or broken release. A digest
+update ages from its tag's push date on Docker Hub, or from its commit
+or release date on GitHub.
+
+These digest updates have no release date, so they open without
+waiting:
+
+- Images from registries other than Docker Hub, such as GHCR and MCR.
+- Docker Hub images with about 1000 or more tags, such as `node` and
+  `postgres`.
+- Tags that aren't versions, such as `latest` or `edge`.
+
+Digest updates to `dungeon-studio/**` packages skip the wait too. A
+branch pin ages from the branch's newest commit, so every merge would
+restart it.
 
 ## Update schedule
 
