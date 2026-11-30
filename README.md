@@ -70,6 +70,14 @@ Digest updates to `dungeon-studio/**` packages skip the wait too. A
 branch pin ages from the branch's newest commit, so every merge to the
 branch would restart the wait.
 
+## Action version pins
+
+Action and reusable workflow pins carry a full version, such as
+`# v4.2.1`. Renovate opens a PR to move a `# v4` pin to its latest
+release. A full version tag shouldn't move, so Renovate opens no PR
+when it does. New releases still arrive as version updates. Branch pins
+such as `# develop` and Docker images still get digest updates.
+
 ## Update schedule
 
 Renovate updates `renovatebot/pre-commit-hooks` pull requests only
