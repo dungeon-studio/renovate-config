@@ -16,8 +16,8 @@ Document behaviour that consuming repositories see in
   repository, see a preset change only after it merges.
 - In `automerge-minor.json`, set automerge on the top-level update-type
   objects, outside `packageRules`. Renovate applies `packageRules` last,
-  so a hold in any `packageRules`, a consuming repository's included,
-  still wins.
+  so any `packageRules` hold, including a consuming repository's, still
+  wins.
 - `gitIgnoredAuthors` takes the bot's user ID from
   `gh api users/<bot>[bot]`.
 - `default.json` mirrors the `default.json` in `alunduil/renovate-config`
