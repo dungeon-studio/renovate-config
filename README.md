@@ -45,9 +45,6 @@ These updates still wait for review:
 - Majors.
 - Updates from a 0.x version.
 - Other updates the versioning scheme marks as breaking.
-- Updates in `.github/workflows/release.yml` and `.github/actions/**`,
-  other than runner images, because a release job runs them beside its
-  publishing credential.
 
 To stop automerging, remove the preset from `extends`.
 
