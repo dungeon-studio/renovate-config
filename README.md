@@ -21,9 +21,9 @@ Add only repository-specific settings beside `extends`.
 
 ## Automerge updates
 
-The `automerge-minor` preset merges minor, patch, pin, and digest
-updates, and lock file maintenance, once required checks pass. Extend
-it beside the default preset:
+The `automerge-minor` preset merges every kind of update once required
+checks pass, majors and 0.x updates included. Extend it beside the
+default preset:
 
 ```json
 {
@@ -40,11 +40,18 @@ required checks catch a broken dependency update. Renovate merges once
 required checks pass, whatever other checks report, so without
 required checks an update merges untested.
 
-These updates still wait for review:
+A version or digest update without a release date opens a PR that waits
+for review, because the [release-age wait](#release-age-wait) can't
+apply to it. These undated updates still merge:
 
-- Majors.
-- Updates from a 0.x version.
-- Other updates the versioning scheme marks as breaking.
+- Development and CI dependencies: pre-commit hooks, GitHub Actions,
+  and anything in `.devcontainer/`, `.github/`, `.mise/`, or
+  `mise.toml`.
+- Releases from `alunduil`, `dungeon-studio`, or `qua-world`.
+
+If no required check exercises a dependency, turn off automerge for it
+in the repository's `renovate.json`. Examples are a tool that only a
+scheduled job runs, or a Terraform layer applied by hand.
 
 To stop automerging, remove the preset from `extends`.
 
@@ -55,7 +62,7 @@ gives upstream time to pull a hijacked or broken release. A digest
 update ages from its tag's push date on Docker Hub, or from its commit
 or release date on GitHub.
 
-Renovate finds no release date for these digest updates, so they open
+Renovate finds no release date for these images, so their updates open
 without waiting:
 
 - Images from registries other than Docker Hub, such as GHCR and MCR.
@@ -63,9 +70,13 @@ without waiting:
   `postgres`.
 - Tags that aren't versions, such as `latest` or `edge`.
 
-Digest updates to `dungeon-studio/**` packages skip the wait too. A
-branch pin ages from the branch's newest commit, so every merge to the
-branch would restart the wait.
+Under `automerge-minor`, their PRs wait for review unless an exemption
+in [Automerge updates](#automerge-updates) applies.
+
+Releases from `alunduil`, `dungeon-studio`, and `qua-world` skip the
+wait too, including branch pins to their actions. A branch pin ages from the
+branch's newest commit, so every merge to the branch would restart the
+wait.
 
 ## Action version pins
 
