@@ -10,7 +10,7 @@
   "lockFileMaintenance": { "automerge": true },
   "packageRules": [
     {
-      "description": "Without a release date, the release-age wait can't guard against a tampered release, so review takes its place. Development and CI dependencies are exempt. Renovate leaves the date off a digest update, so a dated tag stands in for it",
+      "description": "Without a release date, the release-age wait can't guard against a tampered release, so review takes its place. Development and CI dependencies are exempt. Renovate leaves the date off a digest update, so its tag's date stands in",
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchFileNames": [
         "!.devcontainer/**",
@@ -20,7 +20,7 @@
       ],
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "matchJsonata": [
-        "$not($exists(releaseTimestamp) or (updateType = 'digest' and $exists(currentVersionTimestamp)))"
+        "($date := updateType = 'digest' ? currentVersionTimestamp : releaseTimestamp; $not($exists($date)))"
       ],
       "automerge": false
     },

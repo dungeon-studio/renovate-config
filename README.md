@@ -70,9 +70,6 @@ without waiting:
   `postgres`.
 - Tags that aren't versions, such as `latest` or `edge`.
 
-Under `automerge-minor`, their PRs wait for review unless an exemption
-in [Automerge updates](#automerge-updates) applies.
-
 Releases from `alunduil`, `dungeon-studio`, and `qua-world` skip the
 wait too, including branch pins to their actions. A branch pin ages from the
 branch's newest commit, so every merge to the branch would restart the
