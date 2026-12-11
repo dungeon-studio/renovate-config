@@ -35,14 +35,14 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "Releases from alunduil's own organisations need no guard against a tampered upstream",
+      "description": "alunduil's own releases need no screening for tampering",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],
       "minimumReleaseAge": null
     },
     {
-      "description": "Renovate finds no source URL for a branch pin. The pin ages from its branch's newest commit, so every merge would restart the wait",
+      "description": "A branch pin has no source URL to match. It ages from the branch's newest commit, so every merge would restart the wait",
       "matchPackageNames": ["alunduil/**", "dungeon-studio/**", "qua-world/**"],
       "minimumReleaseAge": null
     },

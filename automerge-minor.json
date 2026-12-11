@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for every update once required checks pass, except an undated runtime update, which waits for review.",
+  "description": "Opt-in automerge once required checks pass. Undated runtime updates wait for review.",
   "major": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
@@ -10,7 +10,7 @@
   "lockFileMaintenance": { "automerge": true },
   "packageRules": [
     {
-      "description": "Without a release date, the release-age wait can't guard against a tampered release, so review takes its place. Development and CI dependencies are exempt. Renovate leaves the date off a digest update, so its tag's date stands in",
+      "description": "Review replaces the release-age wait when a release has no date. Development and CI dependencies never reach production, so they skip review. Renovate leaves digest updates undated, so the tag's date stands in",
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchFileNames": [
         "!.devcontainer/**",
@@ -25,7 +25,7 @@
       "automerge": false
     },
     {
-      "description": "Releases from alunduil's own organisations need no guard against a tampered upstream",
+      "description": "alunduil's own releases need no screening for tampering",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],

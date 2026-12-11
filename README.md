@@ -21,9 +21,9 @@ Add only repository-specific settings beside `extends`.
 
 ## Automerge updates
 
-The `automerge-minor` preset merges every kind of update once required
-checks pass, majors and 0.x updates included. Extend it beside the
-default preset:
+The `automerge-minor` preset merges updates, including majors and 0.x
+updates, once required checks pass. Extend it beside the default
+preset:
 
 ```json
 {
@@ -40,18 +40,18 @@ required checks catch a broken dependency update. Renovate merges once
 required checks pass, whatever other checks report, so without
 required checks an update merges untested.
 
-A version or digest update without a release date opens a PR that waits
-for review, because the [release-age wait](#release-age-wait) can't
-apply to it. These undated updates still merge:
+If a version or digest update has no release date, it waits for review,
+because the [release-age wait](#release-age-wait) can't screen it. These
+undated updates still merge:
 
 - Development and CI dependencies: pre-commit hooks, GitHub Actions,
   and anything in `.devcontainer/`, `.github/`, `.mise/`, or
   `mise.toml`.
 - Releases from `alunduil`, `dungeon-studio`, or `qua-world`.
 
-If no required check exercises a dependency, turn off automerge for it
-in the repository's `renovate.json`. Examples are a tool that only a
-scheduled job runs, or a Terraform layer applied by hand.
+In the repository's `renovate.json`, turn off automerge for any
+dependency that required checks don't exercise, such as a tool that
+only a scheduled job runs.
 
 To stop automerging, remove the preset from `extends`.
 
@@ -68,12 +68,11 @@ without waiting:
 - Images from registries other than Docker Hub, such as GHCR and MCR.
 - Docker Hub images with about 1000 or more tags, such as `node` and
   `postgres`.
-- Tags that aren't versions, such as `latest` or `edge`.
+- Images with a tag that isn't a version, such as `latest` or `edge`.
 
-Releases from `alunduil`, `dungeon-studio`, and `qua-world` skip the
-wait too, including branch pins to their actions. A branch pin ages from the
-branch's newest commit, so every merge to the branch would restart the
-wait.
+Updates from `alunduil`, `dungeon-studio`, and `qua-world` also skip
+the wait, including actions pinned to a branch. A branch pin ages from
+the branch's newest commit, so every merge would restart the wait.
 
 ## Action version pins
 

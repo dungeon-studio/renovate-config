@@ -17,8 +17,8 @@ Document behaviour that consuming repositories see in
 - In `automerge-minor.json`, set automerge on the top-level update-type
   objects, outside `packageRules`. Renovate applies `packageRules` last,
   so any `packageRules` hold, including a consuming repository's, still
-  wins. The own-organisation rule sets automerge in `packageRules`
-  because it must override the hold above it.
+  wins. The own-organisation rule is the exception, because it
+  overrides the undated hold.
 - `gitIgnoredAuthors` takes the bot's user ID from
   `gh api users/<bot>[bot]`.
 - `default.json` mirrors the `default.json` in `alunduil/renovate-config`
