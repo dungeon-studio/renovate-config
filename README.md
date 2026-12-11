@@ -21,9 +21,9 @@ Add only repository-specific settings beside `extends`.
 
 ## Automerge updates
 
-The `automerge-minor` preset merges minor, patch, pin, and digest
-updates, and lock file maintenance, once required checks pass. Extend
-it beside the default preset:
+The `automerge-minor` preset merges updates, including majors and 0.x
+updates, once required checks pass. Extend it beside the default
+preset:
 
 ```json
 {
@@ -40,11 +40,18 @@ required checks catch a broken dependency update. Renovate merges once
 required checks pass, whatever other checks report, so without
 required checks an update merges untested.
 
-These updates still wait for review:
+If a version or digest update has no release date, it waits for review,
+because the [release-age wait](#release-age-wait) can't screen it. These
+undated updates still merge:
 
-- Majors.
-- Updates from a 0.x version.
-- Other updates the versioning scheme marks as breaking.
+- Development and CI dependencies: pre-commit hooks, GitHub Actions,
+  and anything in `.devcontainer/`, `.github/`, `.mise/`, or
+  `mise.toml`.
+- Releases from `alunduil`, `dungeon-studio`, or `qua-world`.
+
+In the repository's `renovate.json`, turn off automerge for any
+dependency that required checks don't exercise, such as a tool that
+only a scheduled job runs.
 
 To stop automerging, remove the preset from `extends`.
 
@@ -55,17 +62,17 @@ gives upstream time to pull a hijacked or broken release. A digest
 update ages from its tag's push date on Docker Hub, or from its commit
 or release date on GitHub.
 
-Renovate finds no release date for these digest updates, so they open
+Renovate finds no release date for these images, so their updates open
 without waiting:
 
 - Images from registries other than Docker Hub, such as GHCR and MCR.
 - Docker Hub images with about 1000 or more tags, such as `node` and
   `postgres`.
-- Tags that aren't versions, such as `latest` or `edge`.
+- Images with a tag that isn't a version, such as `latest` or `edge`.
 
-Digest updates to `dungeon-studio/**` packages skip the wait too. A
-branch pin ages from the branch's newest commit, so every merge to the
-branch would restart the wait.
+Updates from `alunduil`, `dungeon-studio`, and `qua-world` also skip
+the wait, including actions pinned to a branch. A branch pin ages from
+the branch's newest commit, so every merge would restart the wait.
 
 ## Action version pins
 

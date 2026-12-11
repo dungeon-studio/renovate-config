@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, digest, and lock file updates.",
+  "description": "Opt-in automerge once required checks pass. Undated runtime updates wait for review.",
+  "major": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
   "pin": { "automerge": true },
@@ -9,15 +10,26 @@
   "lockFileMaintenance": { "automerge": true },
   "packageRules": [
     {
-      "description": "A breaking change can pass every check and still break behaviour no test covers",
-      "matchIsBreaking": true,
+      "description": "Review replaces the release-age wait when a release has no date. Development and CI dependencies never reach production, so they skip review. Renovate leaves digest updates undated, so the tag's date stands in",
+      "matchManagers": ["!github-actions", "!pre-commit"],
+      "matchFileNames": [
+        "!.devcontainer/**",
+        "!.github/**",
+        "!.mise/**",
+        "!mise.toml"
+      ],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "matchJsonata": [
+        "($date := updateType = 'digest' ? currentVersionTimestamp : releaseTimestamp; $not($exists($date)))"
+      ],
       "automerge": false
     },
     {
-      "description": "A 0.x minor or patch can break, but schemes such as loose or regex mark only majors as breaking",
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentVersion": "/^v?0\\./",
-      "automerge": false
+      "description": "alunduil's own releases need no screening for tampering",
+      "matchSourceUrls": [
+        "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
+      ],
+      "automerge": true
     }
   ]
 }
