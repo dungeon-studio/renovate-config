@@ -8,4 +8,4 @@ lockfile_platforms = ["linux-x64"]
 [tools]
 node = "26.13.0"
 prek = "0.6.1"
-vale = "3.27.0"
+vale = "3.32.0"
