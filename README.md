@@ -49,6 +49,15 @@ undated updates still merge:
   `mise.toml`.
 - Releases from `alunduil`, `dungeon-studio`, or `qua-world`.
 
+Each waiting pull request carries a note that cites the
+[merge policy](https://github.com/alunduil/renovate-config/issues/292)
+and gives the next step. Clear the note in any `packageRules` entry that
+turns automerge back on for undated updates:
+
+```json
+"prBodyDefinitions": { "holdNote": "" }
+```
+
 In the repository's `renovate.json`, turn off automerge for any
 dependency that required checks don't exercise, such as a tool that
 only a scheduled job runs.
@@ -98,5 +107,6 @@ preset's value; these merge with it instead:
 | --------------------- | ------------------------------------------ |
 | `packageRules`        | Appended after the preset's, so yours win. |
 | `customManagers`      | Appended to the preset's managers.         |
+| `prBodyNotes`         | Appended to the preset's notes.            |
 | `addLabels`           | Adds to the preset's `labels`.             |
 | `additionalReviewers` | Adds to the preset's `reviewers`.          |
