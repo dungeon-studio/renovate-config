@@ -24,12 +24,12 @@
       ],
       "automerge": false,
       "prBodyDefinitions": {
-        "holdNote": "Held under rule 6 of the Renovate merge policy (alunduil/renovate-config#292): this release has no date; check its source, then merge."
+        "holdNote": "Held under rule 6 of the Renovate merge policy (alunduil/renovate-config#292): this release has no date. Check its source, then merge."
       },
       "prBodyNotes": ["{{prBodyDefinitions.holdNote}}"]
     },
     {
-      "description": "alunduil's own releases need no screening for tampering. Notes append, so emptying holdNote is what removes the hold's note",
+      "description": "alunduil's own releases need no screening for tampering. A later rule can't remove a prBodyNotes entry, only empty the holdNote it prints",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],

@@ -49,11 +49,10 @@ undated updates still merge:
   `mise.toml`.
 - Releases from `alunduil`, `dungeon-studio`, or `qua-world`.
 
-The body of a waiting pull request names the
+Each waiting pull request carries a note that cites the
 [merge policy](https://github.com/alunduil/renovate-config/issues/292)
-rule that holds it and what to do. If a rule in the repository's
-`renovate.json` turns automerge back on for undated updates, remove the
-note by adding this to the same rule:
+and gives the next step. Clear the note in any `packageRules` entry that
+turns automerge back on for undated updates:
 
 ```json
 "prBodyDefinitions": { "holdNote": "" }
