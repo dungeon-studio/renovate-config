@@ -48,7 +48,7 @@ repos:
         args: [--strict]
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.2
+    rev: v1.12.1
     hooks:
       - id: tombi-format
         args: [--offline]
