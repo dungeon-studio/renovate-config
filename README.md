@@ -56,7 +56,7 @@ rule that holds it and what to do. If a rule in the repository's
 note by adding this to the same rule:
 
 ```json
-"prBodyDefinitions": { "holdLifted": "true" }
+"prBodyDefinitions": { "holdNote": "" }
 ```
 
 In the repository's `renovate.json`, turn off automerge for any
