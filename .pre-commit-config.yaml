@@ -63,7 +63,7 @@ repos:
 
   # Online audits need a token, so only the offline ones run here.
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
         args: [--no-progress, --offline]
