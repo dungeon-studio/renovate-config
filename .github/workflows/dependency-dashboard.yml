@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+name: Dependency Dashboard
+
+# List every workflow that reports a required check: any can finish last.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: ['renovate/**']
+
+permissions: {}
+
+jobs:
+  request-renovate-run:
+    name: Request a Renovate run
+    # A `uses:` value can't span lines.
+    # yamllint disable-line rule:line-length
+    uses: alunduil/renovate-config/.github/workflows/request-renovate-run.yml@1ee2f910101417575cf498e36ccb27ffcc9b17b7 # main
+    permissions:
+      checks: read
+      issues: write
+      pull-requests: read
+      statuses: read

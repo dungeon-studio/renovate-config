@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+paths:
+  .github/workflows/dependency-dashboard.yml:
+    ignore:
+      # request-renovate-run.yml queues its runs. Cancelling one drops a request.
+      - concurrency-limits
+      # The workflow never runs code from the pull request.
+      - dangerous-triggers
