@@ -102,13 +102,13 @@ repository, such as `Update renovatebot/pre-commit-hooks to v45`.
 
 For a `github:lycheeverse/lychee` tool in `mise.toml`, Renovate opens an
 update only once the release has an `x86_64-unknown-linux-musl` build.
-A musl install through mise can't write `mise.lock` for a release
-without that build. A repository that installs the glibc build waits
+For a musl install, mise can't write `mise.lock` for a release without
+that build. A repository that installs the glibc build waits
 for the musl build too. Other ways of installing lychee are unaffected.
 
-Set `version_prefix = "lychee-v"` on the tool. Renovate then reads the
-version from each `lychee-v` tag and skips the `lychee-lib` tags in the
-same release list.
+Set `version_prefix = "lychee-v"` on the tool. Renovate reads the
+version from each `lychee-v` tag and skips the `lychee-lib` tags that
+the preset's lychee release list also holds.
 
 ## Override the preset
 
