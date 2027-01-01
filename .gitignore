@@ -1,9 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 
-# Vale packages that `vale sync` downloads; only the vocabulary is ours.
+# Vale packages that `vale sync` downloads. A package can also add its
+# own vocabulary under config/vocabularies/. This repository tracks only
+# the renovate-config vocabulary.
 .vale/styles/*
 !.vale/styles/config/
+.vale/styles/config/*
+!.vale/styles/config/vocabularies/
+.vale/styles/config/vocabularies/*
+!.vale/styles/config/vocabularies/renovate-config/
 
 .DS_Store
 Thumbs.db
