@@ -108,7 +108,7 @@ for the musl build too. Other ways of installing lychee are unaffected.
 
 Set `version_prefix = "lychee-v"` on the tool. Renovate reads the
 version from each `lychee-v` tag and skips the `lychee-lib` tags that
-the preset's lychee release list also holds.
+lycheeverse/lychee also publishes.
 
 ## Override the preset
 
