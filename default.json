@@ -74,7 +74,7 @@
       "enabled": false
     },
     {
-      "description": "For a musl install, mise can't write mise.lock for a lychee release without a musl build, so this datasource lists only releases that have one. Renovate uses the consumer's version_prefix to skip the lychee-lib tags the datasource also returns",
+      "description": "For a musl install, mise can't write mise.lock for a lychee release without a musl build, so this rule points lychee at a custom datasource that lists only releases with one, lychee-lib releases included. Renovate uses the consumer's version_prefix to skip the lychee-lib tags the datasource also returns",
       "matchDepNames": ["github:lycheeverse/lychee"],
       "overrideDatasource": "custom.lychee-musl"
     }
