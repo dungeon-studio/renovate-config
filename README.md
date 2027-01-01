@@ -98,6 +98,12 @@ updates.
 A pre-commit update's pull request title names only the hook
 repository, such as `Update renovatebot/pre-commit-hooks to v45`.
 
+## lychee updates
+
+Renovate offers a lychee release only once it has an
+`x86_64-unknown-linux-musl` build. Repositories install the musl build,
+and `mise install --locked` fails for a release without one.
+
 ## Override the preset
 
 A repository's `renovate.json` wins over the preset. Most fields replace the
