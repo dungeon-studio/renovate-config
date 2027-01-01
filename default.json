@@ -74,7 +74,7 @@
       "enabled": false
     },
     {
-      "description": "Consumers install lychee's musl build, so a release without one can't be locked",
+      "description": "Consumers pin lychee's musl build, and mise can't write mise.lock for a release without one. The tool's version_prefix drops the lychee-lib tags this datasource also returns",
       "matchDepNames": ["github:lycheeverse/lychee"],
       "overrideDatasource": "custom.lychee-musl"
     }
